@@ -6,8 +6,8 @@
 <title>445 Practice</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Tajawal:wght@400;500;700&display=swap">
 <style>
-:root{--page:#eef7fb;--panel:#fff;--text:#102538;--muted:#5e7180;--line:#d6e6ee;--accent:#075b9e;--sur:#1f6f8b;--grid:rgba(8,91,148,.045)}
-@media (prefers-color-scheme:dark){:root{--page:#0d1822;--panel:#132331;--text:#e4eef5;--muted:#93a7b6;--line:#21384a;--accent:#5fb0ec;--sur:#6cc3df;--grid:rgba(120,180,230,.05);color-scheme:dark}}
+:root{--page:#eef7fb;--panel:#fff;--text:#102538;--muted:#5e7180;--line:#d6e6ee;--accent:#075b9e;--sur:#1f6f8b;--com:#168c82;--grid:rgba(8,91,148,.045)}
+@media (prefers-color-scheme:dark){:root{--page:#0d1822;--panel:#132331;--text:#e4eef5;--muted:#93a7b6;--line:#21384a;--accent:#5fb0ec;--sur:#6cc3df;--com:#5fc9bd;--grid:rgba(120,180,230,.05);color-scheme:dark}}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:var(--page);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--text);font-family:Tajawal,Inter,system-ui,sans-serif;padding:48px max(16px,env(safe-area-inset-right)) 32px max(16px,env(safe-area-inset-left))}
 main{max-width:520px;margin:0 auto}
@@ -15,10 +15,18 @@ main{max-width:520px;margin:0 auto}
 h1{font-size:28px;margin:6px 0 28px;font-weight:700}
 a.c{display:flex;align-items:center;justify-content:space-between;gap:14px;text-decoration:none;color:var(--text);background:var(--panel);border:1px solid var(--line);border-inline-start:4px solid var(--accent);border-radius:10px;padding:20px 18px;margin-bottom:14px;transition:transform .12s,border-color .12s}
 a.c.s{border-inline-start-color:var(--sur)}
+a.c.m{border-inline-start-color:var(--com)}
 a.c:hover{transform:translateY(-1px);border-color:var(--accent)}
 a.c .t{font:800 20px Inter,sans-serif;direction:ltr}
 a.c .d{color:var(--muted);font-size:14px;margin-top:4px}
 a.c .ar{font-size:22px;color:var(--muted)}
+.up{margin-top:30px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.up h2{font-size:18px;margin:0 0 4px}
+.up .dt{color:var(--muted);font-size:13px;margin:14px 0 8px;font-weight:700}
+.up .dt:first-of-type{margin-top:6px}
+.up p{margin:0 0 8px;line-height:1.75;font-size:15px}
+.up b{color:var(--accent)}
+.up p.n b{color:#b26b00}
 </style>
 </head>
 <body>
@@ -27,6 +35,21 @@ a.c .ar{font-size:22px;color:var(--muted)}
 <h1>وش بتذاكرين اليوم؟</h1>
 <a class="c" href="medicine.html"><div><div class="t">Medicine</div><div class="d">Gift 445 · Mid + Final · Notes Team · Question Bank</div></div><span class="ar">‹</span></a>
 <a class="c s" href="surgery.html"><div><div class="t">Surgery</div><div class="d">SURG 351 Question Bank</div></div><span class="ar">‹</span></a>
+<a class="c m" href="community.html"><div><div class="t">Community Medicine</div><div class="d">Gift 445 · Mid + Final</div></div><span class="ar">‹</span></a>
+<section class="up">
+<h2>آخر التحديثات</h2>
+<div class="dt">٦ ديسمبر ٢٠٢٦</div>
+<p><b>أحدث تحديث:</b> أضفنا أسئلة Notes Team 445 للبلمونولوجي والنفرولوجي والجاسترو (163 سؤال) ومحاضرة ACS في الكارديو (23 سؤال)، مع صورة الصفحة وشرح بالعربي لكل سؤال.</p>
+<p><b>تحديث:</b> جدول "Why each option" تحت شرح أسئلة Gift للكارديو والبلمو والنفرو والجاسترو: كل خيار ليش صح أو ليش غلط، مع رقم صفحة ملف التيم (والرمادي = من برا المصادر).</p>
+<p><b>تحديث:</b> مصدر جديد: ملف أحمد (Internal Medicine Q bank) — 113 سؤال موزّعة على المحاضرات، وله عمود في التراكر.</p>
+<p><b>تصحيح:</b> صحّحنا 12 إجابة في Notes Team الكارديو (Heart Failure و Infective Endocarditis) عشان تطابق مفتاح الإجابات في الملف.</p>
+<div class="dt">٥ ديسمبر ٢٠٢٦</div>
+<p><b>تحديث:</b> أضفنا الكوميونيتي ميديسن: أسئلة Gift 445 بنفس الطريقة، مرتبة على المحاضرات وبالدفعات، والمكرر في آخر كل كويز.</p>
+<p><b>تحديث:</b> خانة الأخطاء صارت مقسّمة على المحاضرات، كل محاضرة أخطاؤها لحالها.</p>
+<p><b>تحديث:</b> تقدرين تعلّمين على أي سؤال أو تكتبين عليه نوتة، حتى لو جاوبتيه صح، وتلقينها كلها في خانة <bdi>Marked &amp; notes</bdi>.</p>
+<p><b>تحديث:</b> خانة بحث في الصفحة الأولى، اكتبي أي كلمة ويطلع لك كل سؤال فيها.</p>
+<p class="n"><b>تنبيه:</b> تقدّمك وأخطاؤك ونوتك تنحفظ في جهازك ومتصفحك. حدّثوا الصفحة بشكل دوري عشان توصلكم التحديثات.</p>
+</section>
 </main>
 </body>
 </html>

@@ -197,6 +197,12 @@ tr:first-child td{font-weight:700}
 .medicine-slide blockquote{margin: 6px 0 12px; padding-left: 12px; border-left: 2px solid var(--line-strong); color: var(--muted); font-size: 13px;}
 .medicine-slide img{display: block; width: auto; max-width: 100%; height: auto; border-radius: 6px; background: #fff;}
 .answer-panel>*:first-child{margin-top:0}
+.why{margin:14px 0 4px}.why h4{margin:0 0 6px;font-size:13px;letter-spacing:.04em;color:var(--muted)}
+.why table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5}
+.why table{table-layout:fixed}.why td{border:1px solid var(--line);padding:7px 9px;vertical-align:top;background:var(--panel);font-weight:400!important;text-align:left}
+.why td.wl{width:46px;font-weight:700!important;white-space:nowrap}.why .ws{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.why tr.ok td{background:color-mix(in srgb,#2f8a4a 13%,var(--panel))}.why tr.ok td.wl{color:#2f8a4a}.why tr.no td.wl{color:#b0453a}
+.why td.out{color:var(--muted)}.why .wn{font-size:12px;color:var(--muted);margin:5px 0 0}
 .ar-exp{margin:6px 0 0;font-family:var(--ar);direction:rtl;text-align:right;font-size:15px;line-height:1.9;color:var(--text)}
 .exp-tools{display:flex;justify-content:flex-end;margin-top:12px}
 .cyc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
@@ -252,12 +258,41 @@ tr:first-child td{font-weight:700}
 .src-tag span{color:var(--muted)}
 .src-tag.gf{background:color-mix(in srgb,#2f6fb0 14%,var(--panel))}.src-tag.gf b{color:#2f6fb0}
 .src-tag.nt{background:color-mix(in srgb,#8a5fb0 16%,var(--panel))}.src-tag.nt b{color:#8a5fb0}
+.src-tag.ah{background:color-mix(in srgb,#b0702f 16%,var(--panel))}.src-tag.ah b{color:#b0702f}
 .src-tag.qb{background:color-mix(in srgb,#2f8a6a 15%,var(--panel))}.src-tag.qb b{color:#2f8a6a}
 @media (max-width:640px){.src-tag{margin:-17px -17px 12px;padding:9px 17px}}
 .ex-tag{display:inline-block;margin-left:6px;padding:0 6px;border:1px solid var(--line-strong);border-radius:5px;font-size:10px;font-weight:700;color:var(--muted);vertical-align:2px}
+
+.lec.mark{border-color:color-mix(in srgb,var(--rep) 40%,var(--line))}
+.lec.mark strong{color:var(--rep)}
+.lec.mark small .ar{display:inline}
+.top-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.top-two{grid-template-columns:1fr}}
+.search{margin-top:14px;position:relative}
+.search input{box-sizing:border-box;width:100%;padding:13px 14px 13px 40px;border:1.5px solid var(--line-strong);border-radius:11px;background:var(--panel);color:var(--text);font:inherit;font-size:15px}
+.search input:focus{outline:none;border-color:var(--accent)}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--muted)}
+.sres{margin-top:8px}
+.sres .shead{font-size:12px;color:var(--muted);margin:6px 2px 8px}
+.sres .hit{display:block;width:100%;text-align:left;box-sizing:border-box;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);margin-bottom:7px;font:inherit;font-size:13.5px;line-height:1.55}
+.sres .hit small{display:block;color:var(--muted);font-size:11px;margin-bottom:3px}
+.sres .hit mark{background:color-mix(in srgb,var(--warn) 35%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.sres .hit .st{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:700}
+.sres .hit .st.ok{color:var(--ok)}.sres .hit .st.no{color:var(--bad)}
+.qtools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.qtools button{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border:1px solid var(--line-strong);border-radius:8px;background:var(--panel);color:var(--muted);font:inherit;font-size:12.5px;font-weight:600}
+.qtools button[aria-pressed="true"]{border-color:var(--rep);color:var(--rep);background:color-mix(in srgb,var(--rep) 10%,var(--panel))}
+.qtools svg{width:14px;height:14px}
+.qnote{margin:0 0 14px;padding:10px 13px;border-left:3px solid var(--rep);border-radius:6px;background:color-mix(in srgb,var(--rep) 8%,var(--panel));font-size:14px;line-height:1.7}
+.qnote b{display:block;font-size:11px;letter-spacing:.06em;color:var(--rep);margin-bottom:2px}
+.qnote p{margin:0;white-space:pre-wrap}
+.qnote-ed{margin:0 0 14px}
+.qnote-ed textarea{box-sizing:border-box;width:100%;min-height:84px;padding:10px 12px;border:1.5px solid var(--rep);border-radius:9px;background:var(--panel);color:var(--text);font:inherit;font-size:14px;line-height:1.6;resize:vertical}
+.qnote-ed div{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.lst-cyc{margin:18px 2px 8px;font-size:12px;font-weight:700;letter-spacing:.05em;color:var(--muted);text-transform:uppercase}
 </style>
 
-<style>.xnav{display:flex;justify-content:center;gap:18px;padding:10px 16px;border-bottom:1px solid var(--line);font:600 13px Inter,"Source Sans 3",system-ui,sans-serif}.xnav a{color:var(--muted);text-decoration:none}.xnav a:hover{color:var(--accent)}.xnav .xnav-on{color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:2px}</style><nav class="xnav"><a href="index.html">Home</a><span class="xnav-on">Medicine</span><a href="surgery.html">Surgery</a></nav><div class="wrap"><div class="workspace" id="app"><p class="loading">Loading questions…</p></div>
+<style>.xnav{display:flex;justify-content:center;gap:18px;padding:10px 16px;border-bottom:1px solid var(--line);font:600 13px Inter,"Source Sans 3",system-ui,sans-serif}.xnav a{color:var(--muted);text-decoration:none}.xnav a:hover{color:var(--accent)}.xnav .xnav-on{color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:2px}</style><nav class="xnav"><a href="index.html">Home</a><span class="xnav-on">Medicine</span><a href="surgery.html">Surgery</a><a href="community.html">Community</a></nav><div class="wrap"><div class="workspace" id="app"><p class="loading">Loading questions…</p></div>
 <p class="credit">Questions, answers and explanations: <a href="https://szcxn.github.io/445gift/" target="_blank" rel="noopener">Medical Question Bank (Gift 445)</a></p></div>
 
 <script>
@@ -265,6 +300,7 @@ tr:first-child td{font-weight:700}
 const app=document.getElementById('app');
 let DATA=null,cur=null,store={};
 const LS='med-gift-v1';
+const NAME='Medicine',CYCW='cycle';
 try{store=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){store={}}
 let wrong={};
 try{wrong=JSON.parse(localStorage.getItem(LS+'-wrong')||'{}')||{}}catch(e){wrong={}}
@@ -277,6 +313,14 @@ let expLang='en';try{expLang=localStorage.getItem(LS+'-lang')||'en'}catch(e){}
 let filt='all';
 let view='trk';try{view=localStorage.getItem(LS+'-view')||'trk'}catch(e){}
 let openCyc=null,openLec=null;
+let marks={},notes={};
+try{marks=JSON.parse(localStorage.getItem(LS+'-mark')||'{}')||{}}catch(e){marks={}}
+try{notes=JSON.parse(localStorage.getItem(LS+'-notes')||'{}')||{}}catch(e){notes={}}
+const saveMN=()=>{try{localStorage.setItem(LS+'-mark',JSON.stringify(marks));localStorage.setItem(LS+'-notes',JSON.stringify(notes))}catch(e){}};
+let listMode=null,sq='';
+const ICON_STAR='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>';
+const ICON_NOTE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>';
+const ICON_SEARCH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>';
 
 fetch('data.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DATA=d;home()}).catch(()=>{app.innerHTML='<p class="loading">Could not load the questions. Refresh the page.</p>'});
 
@@ -348,7 +392,8 @@ function buildLecSet(l,X){
   }
   if(bsel.nt)main.push(...X.notes);
   if(bsel.qb)main.push(...X.qbank);
-  const parts=[bsel.gift?'Gift':null,bsel.nt?'Notes Team':null,bsel.qb?'Question bank':null].filter(Boolean);
+  if(bsel.ah)main.push(...(X.ahmed||[]));
+  const parts=[bsel.gift?'Gift':null,bsel.nt?'Notes Team':null,bsel.qb?'Question bank':null,bsel.ah?"Ahmed's file":null].filter(Boolean);
   return {label:l.lec+' · '+parts.join(' + ')+(bsel.years.size?' · '+[...bsel.years].map(k=>k.split('|')[1]).join(', '):''),main,reps};
 }
 function stat(ids){let a=0,c=0,g=0,w=0;ids.forEach(id=>{const q=DATA.q[id];if(store[id]){a++;if(isGraded(q)){g++;if(q.grade.includes(store[id]))c++}}if(wrong[id])w++});return {n:ids.length,a,c,g,w}}
@@ -360,13 +405,13 @@ function cell(st,key){
   return `<td class="ck"><button class="cbx ${done?'on':st.a?'half':''}" data-tk="${esc(key)}" aria-pressed="${!!done}" aria-label="mark done"></button><small>${st.a}/${st.n}</small></td>`;
 }
 function tracker(){
-  const C=cycles();const ex=[...C.values()].flat().some(l=>l.cyc==='Cardiology'&&(DATA.extra||{})[l.lec]);
-  let h=`<div class="twrap"><table class="ttab"><thead><tr><th class="tno">#</th><th>Lecture</th><th>Gift</th>${ex?'<th>Notes</th><th>Q bank</th>':''}</tr></thead><tbody>`;
+  const C=cycles();const ex=[...C.values()].flat().some(l=>(DATA.extra||{})[l.lec]);
+  let h=`<div class="twrap"><table class="ttab"><thead><tr><th class="tno">#</th><th>Lecture</th><th>Gift</th>${ex?'<th>Notes</th><th>Q bank</th><th>Ahmed</th>':''}</tr></thead><tbody>`;
   for(const [c,ls] of C){
-    h+=`<tr class="tcyc"><td colspan="${ex?5:3}">${esc(c)}</td></tr>`;
-    ls.forEach((l,i)=>{const X=(l.cyc==='Cardiology'&&(DATA.extra||{})[l.lec])||{notes:[],qbank:[]};
+    h+=`<tr class="tcyc"><td colspan="${ex?6:3}">${esc(c)}</td></tr>`;
+    ls.forEach((l,i)=>{const X=((DATA.extra||{})[l.lec])||{notes:[],qbank:[]};
       const k=DATA.lectures.indexOf(l);
-      h+=`<tr><td class="tno">${i+1}</td><td class="tl"><button class="tlink" data-i="${k}">${esc(l.lec)}</button></td>${cell(stat([...l.main,...l.reps.map(r=>r[0])]),k+'|g')}${ex?cell(stat(X.notes),k+'|n')+cell(stat(X.qbank),k+'|q'):''}</tr>`});
+      h+=`<tr><td class="tno">${i+1}</td><td class="tl"><button class="tlink" data-i="${k}">${esc(l.lec)}</button></td>${cell(stat([...l.main,...l.reps.map(r=>r[0])]),k+'|g')}${ex?cell(stat(X.notes),k+'|n')+cell(stat(X.qbank),k+'|q')+cell(stat(X.ahmed||[]),k+'|a'):''}</tr>`});
   }
   h+='</tbody></table></div>';
   return `<div class="block tracker"><h3>Tracker <span class="ar sub2">· ✓ = خلصتيه · نص = بديتي فيه · تقدرين تضغطين المربع تعلّمينه بنفسك، وتضغطين اسم المحاضرة تفتحينها</span></h3>${h}</div>`;
@@ -377,23 +422,93 @@ function card(set,attr,extra=''){
   return `<button class="lec ${extra}" ${attr}><strong>${esc(set.title||set.label)}</strong><small>${set.main.length} question${set.main.length===1?'':'s'}${set.reps.length?` · <span class="rp">+${set.reps.length} repeated at the end</span>`:''}${dn?` · <span class="dn">${dn} answered</span>`:''}${w?` · <span class="wr">${w} mistakes</span>`:''}</small></button>`;
 }
 
+
+function lecMap(){
+  if(window._lm)return window._lm;
+  const m=new Map();
+  DATA.lectures.forEach((l,i)=>{[...l.main,...l.reps.map(r=>r[0])].forEach(id=>{if(!m.has(id))m.set(id,i)});
+    const X=(DATA.extra||{})[l.lec];if(X)[...(X.notes||[]),...(X.qbank||[]),...(X.ahmed||[])].forEach(id=>{if(!m.has(id))m.set(id,i)})});
+  Object.keys(DATA.q).forEach(id=>{if(!m.has(id)){const g=DATA.q[id].g;if(g&&m.has(g))m.set(id,m.get(g))}});
+  window._lm=m;return m;
+}
+const lecIdOf=id=>{const m=lecMap();return m.has(id)?m.get(id):-1};
+function listIds(){
+  const ids=listMode==='mist'?Object.keys(wrong):[...new Set([...Object.keys(marks),...Object.keys(notes)])];
+  return ids.filter(id=>DATA.q[id]&&inPart(id));
+}
+function listView(){
+  const isM=listMode==='mist',ids=listIds(),T=isM?'My mistakes':'Marked & notes';
+  let h=`<div class="workspace-head"><div><p class="workspace-label">${NAME}</p><h2>${T}</h2></div><button class="close-button" id="x" aria-label="Back">×</button></div>
+  <div class="workspace-path"><button class="crumb-button" id="cb">${NAME}</button><span>›</span><span>${T}</span></div>
+  <p class="intro ar">${isM?'أخطاؤك مقسّمة على المحاضرات. اللي تصححينه ينشال من الأخطاء.':'الأسئلة اللي علّمتي عليها أو كتبتي عليها نوتة، مقسّمة على المحاضرات.'}</p>`;
+  if(!ids.length){h+=`<p class="intro ar" style="margin-top:18px">${isM?'ما عندك أخطاء محفوظة للحين.':'ما علّمتي على أي سؤال للحين. داخل أي سؤال اضغطي «علّمي» أو «نوتة».'}</p>`;app.innerHTML=h;bindListNav();return}
+  const groups=new Map();ids.forEach(id=>{const k=lecIdOf(id);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(id)});
+  const cnt=a=>isM?`${a.length} question${a.length===1?'':'s'} to redo`:`${a.length} question${a.length===1?'':'s'}${a.filter(id=>notes[id]).length?` · ${a.filter(id=>notes[id]).length} with notes`:''}`;
+  h+=`<div class="lecs" style="margin-top:14px"><button class="lec ${isM?'mist':'mark'}" data-li="all"><strong>All ${isM?'mistakes':'marked'} together</strong><small>${cnt(ids)}</small></button></div>`;
+  let lastC=null;
+  DATA.lectures.forEach((l,i)=>{const a=groups.get(i);if(!a)return;
+    if(l.cyc!==lastC){if(lastC!==null)h+='</div>';h+=`<div class="lst-cyc">${esc(l.cyc)}</div><div class="lecs">`;lastC=l.cyc}
+    h+=`<button class="lec" data-li="${i}"><strong>${esc(l.lec)}</strong><small class="${isM?'wr':''}">${cnt(a)}</small></button>`});
+  if(lastC!==null)h+='</div>';
+  if(groups.get(-1))h+=`<div class="lst-cyc">Batch-only questions</div><div class="lecs"><button class="lec" data-li="-1"><strong>Questions from batches only</strong><small>${cnt(groups.get(-1))}</small></button></div>`;
+  app.innerHTML=h;bindListNav();
+  app.querySelectorAll('.lec[data-li]').forEach(b=>b.onclick=()=>{const k=b.dataset.li;
+    const sel=k==='all'?ids:groups.get(+k)||[];
+    const lab=(k==='all'?T:(+k<0?'Batch-only':DATA.lectures[+k].lec)+(isM?' · mistakes':' · marked'));
+    if(isM)openMistakes(sel,lab);else openList(sel,lab)});
+}
+function bindListNav(){const x=document.getElementById('x'),c=document.getElementById('cb');x.onclick=c.onclick=()=>{listMode=null;home();window.scrollTo(0,0)}}
+function openList(ids,label){
+  const order=[...DATA.lectures.flatMap(l=>[...l.main,...l.reps.map(r=>r[0])]),...DATA.batches.flatMap(b=>[...b.main,...b.reps.map(r=>r[0])])];
+  const pos=new Map();order.forEach((id,i)=>{if(!pos.has(id))pos.set(id,i)});
+  ids=[...ids].sort((a,b)=>(pos.get(a)??1e9)-(pos.get(b)??1e9));
+  open({label,main:ids,reps:[]},false,0);
+}
+const strip=h=>String(h||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'");
+function searchPool(){
+  const seen=new Set(),out=[];
+  const add=id=>{if(!seen.has(id)&&DATA.q[id]&&inPart(id)){seen.add(id);out.push(id)}};
+  DATA.lectures.forEach(l=>{l.main.forEach(add);l.reps.forEach(r=>add(r[0]));const X=(DATA.extra||{})[l.lec];if(X){(X.notes||[]).forEach(add);(X.qbank||[]).forEach(add);(X.ahmed||[]).forEach(add)}});
+  DATA.batches.forEach(b=>(b.ids||[...b.main,...b.reps.map(r=>r[0])]).forEach(add));
+  return out;
+}
+const qText=id=>{const q=DATA.q[id];if(q._t==null)q._t=(q.stem+' \n '+strip(q.pre)+' \n '+(q.opts||[]).map(o=>strip(o.h)).join(' \n ')+' \n '+(notes[id]||'')).replace(/\s+/g,' ').toLowerCase();return q._t};
+function doSearch(){
+  const box=document.getElementById('sres');if(!box)return;
+  const words=sq.toLowerCase().trim().split(/\s+/).filter(w=>w.length>1||/\d/.test(w));
+  if(!words.length){box.innerHTML='';window._sres=[];return}
+  const res=searchPool().filter(id=>{const t=qText(id);return words.every(w=>t.includes(w))});
+  window._sres=res;
+  const rx=new RegExp('('+words.map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi');
+  const snip=id=>{const q=DATA.q[id];let t=q.stem;const tl=t.toLowerCase();
+    if(!words.some(w=>tl.includes(w))){const o=(q.opts||[]).map(o=>strip(o.h)).find(x=>words.some(w=>x.toLowerCase().includes(w)));if(o)t=t.slice(0,140)+' … → '+o}
+    if(t.length>260)t=t.slice(0,260)+'…';return esc(t).replace(rx,'<mark>$1</mark>')};
+  let h=`<div class="shead">${res.length?`${res.length} result${res.length===1?'':'s'}${res.length>60?' · showing first 60':''}`:'<span class="ar">ما لقيت سؤال فيه هالكلمة</span>'}</div>`;
+  res.slice(0,60).forEach((id,i)=>{const q=DATA.q[id],li=lecIdOf(id),l=li>=0?DATA.lectures[li]:null;
+    const st=store[id]&&(q.grade||[]).length?(q.grade.includes(store[id])?'<span class="st ok">✓ answered</span>':'<span class="st no">✗ wrong</span>'):'';
+    h+=`<button class="hit" data-h="${i}"><small>${esc(l?l.cyc+' · '+l.lec:'Batch '+(q.b||''))}${q.src==='nt'?' · Notes Team':q.src==='qb'?' · Question bank':q.src==='ah'?" · Ahmed's file":q.b?' · '+esc(q.a||'')+' '+esc(q.b):''}${st}</small>${snip(id)}</button>`});
+  box.innerHTML=h;
+  box.querySelectorAll('.hit').forEach(b=>b.onclick=()=>open({label:`Search: “${sq.trim()}”`,main:window._sres.slice(),reps:[]},false,+b.dataset.h));
+}
+
 function home(){
   cur=null;
+  if(listMode)return listView();
   const C=cycles(),B=DATA.batches;
   const allIds=Object.keys(wrong).filter(id=>DATA.q[id]&&inPart(id));
   let h='';
   if(openLec!=null&&view==='cyc'){
-    const l=DATA.lectures[openLec],X=(l.cyc==='Cardiology'&&(DATA.extra||{})[l.lec])||{notes:[],qbank:[]};
-    if(!bsel||bsel.lec!==openLec)bsel={lec:openLec,gift:true,nt:X.notes.length>0,qb:X.qbank.length>0,years:new Set()};
+    const l=DATA.lectures[openLec],X=((DATA.extra||{})[l.lec])||{notes:[],qbank:[]};
+    if(!bsel||bsel.lec!==openLec)bsel={lec:openLec,gift:true,nt:X.notes.length>0,qb:X.qbank.length>0,ah:(X.ahmed||[]).length>0,years:new Set()};
     const allG=[...l.main,...l.reps.map(r=>r[0])];
     const keys=new Map();allG.forEach(id=>(DATA.q[id].yl||[]).forEach(k=>keys.set(k,(keys.get(k)||0)+1)));
     const ks=[...keys.keys()].sort((a,b)=>{const[ea,ba]=a.split('|'),[eb,bb]=b.split('|');return (ea===eb?0:ea==='Midterm'?-1:1)||bnum(bb)-bnum(ba)});
     const set=buildLecSet(l,X);
     const src=(k,t,n,dis)=>`<button class="tog" data-src="${k}" aria-pressed="${!dis&&bsel[k]}" ${dis?'disabled':''}><span class="box"></span><span><b>${t}</b><small>${dis?'<span class="ar">ما فيه ملف لهذي المحاضرة</span>':n+' questions'}</small></span></button>`;
     h+=`<div class="workspace-head"><div><p class="workspace-label">${esc(l.cyc)} · lecture</p><h2>${esc(l.lec)}</h2></div><button class="close-button" id="x" aria-label="Back">×</button></div>
-    <div class="workspace-path"><button class="crumb-button" id="cb">Medicine</button><span>›</span><button class="crumb-button" id="cb2">${esc(l.cyc)}</button><span>›</span><span>${esc(l.lec)}</span></div>`;
+    <div class="workspace-path"><button class="crumb-button" id="cb">${NAME}</button><span>›</span><button class="crumb-button" id="cb2">${esc(l.cyc)}</button><span>›</span><span>${esc(l.lec)}</span></div>`;
     h+=`<div class="step"><div class="step-h ar"><span class="num">1</span>اختاري المصادر <span class="sub2">(تقدرين تختارين أكثر من واحد)</span></div>
-      <div class="tog-grid">${src('gift','Gift',allG.length,false)}${src('nt','Notes Team 445',X.notes.length,!X.notes.length)}${src('qb','Question bank',X.qbank.length,!X.qbank.length)}</div></div>`;
+      <div class="tog-grid">${src('gift','Gift',allG.length,false)}${src('nt','Notes Team 445',X.notes.length,!X.notes.length)}${src('qb','Question bank',X.qbank.length,!X.qbank.length)}${src('ah',"Ahmed's file",(X.ahmed||[]).length,!(X.ahmed||[]).length)}</div></div>`;
     if(bsel.gift&&ks.length){
       const yb=ex=>ks.filter(k=>k.startsWith(ex)).map(k=>`<button class="chip" data-y="${k}" aria-pressed="${bsel.years.has(k)}">${k.split('|')[1].replace('-resit',' Resit')}<small>${keys.get(k)}</small></button>`).join('');
       h+=`<div class="step"><div class="step-h ar"><span class="num">2</span>سنوات Gift <span class="sub2">(بدون اختيار = كل السنوات)</span></div>
@@ -402,8 +517,8 @@ function home(){
         ${ks.some(k=>k.startsWith('Final'))?`<div class="chip-label">Final</div><div class="chips">${yb('Final')}</div>`:''}</div>`;
     }
     h+=`<div class="step"><div class="step-h ar"><span class="num">${bsel.gift&&ks.length?3:2}</span>خلط الأسئلة</div>
-      <div class="tog-grid two"><button class="tog" data-ord="0" aria-pressed="${!shuf}"><span class="box"></span><span><b class="ar">كل مصدر لحاله</b><small class="ar">Gift أول، بعدين النوتس تيم، بعدين الكويستشن بانك</small></span></button><button class="tog" data-ord="1" aria-pressed="${shuf}"><span class="box"></span><span><b class="ar">اخلطيها مع بعض</b><small class="ar">أسئلة كل المصادر مخلوطة، وعلى كل سؤال مكتوب مصدره</small></span></button></div></div>`;
-    const parts=[bsel.gift?`Gift${bsel.years.size?' ('+[...bsel.years].map(k=>k.replace('|',' ').replace('-resit',' Resit')).join('، ')+')':''}`:null,bsel.nt?'Notes Team':null,bsel.qb?'Question bank':null].filter(Boolean);
+      <div class="tog-grid two"><button class="tog" data-ord="0" aria-pressed="${!shuf}"><span class="box"></span><span><b class="ar">كل مصدر لحاله</b><small class="ar">Gift أول، بعدين النوتس تيم، بعدين الكويستشن بانك، بعدين ملف أحمد</small></span></button><button class="tog" data-ord="1" aria-pressed="${shuf}"><span class="box"></span><span><b class="ar">اخلطيها مع بعض</b><small class="ar">أسئلة كل المصادر مخلوطة، وعلى كل سؤال مكتوب مصدره</small></span></button></div></div>`;
+    const parts=[bsel.gift?`Gift${bsel.years.size?' ('+[...bsel.years].map(k=>k.replace('|',' ').replace('-resit',' Resit')).join('، ')+')':''}`:null,bsel.nt?'Notes Team':null,bsel.qb?'Question bank':null,bsel.ah?"Ahmed's file":null].filter(Boolean);
     h+=`<div class="summary"><p class="ar">${parts.length?`اخترتي: <b>${esc(parts.join(' + '))}</b> · ${shuf?'عشوائي':'بالترتيب'}`:'اختاري مصدر واحد على الأقل'}</p>
       <button class="primary-button start ar" dir="rtl" id="go" ${set.main.length+set.reps.length?'':'disabled'}>ابدئي — ${set.main.length} سؤال${set.reps.length?` + ${set.reps.length} مكرر بالآخر`:''}</button></div>`;
     app.innerHTML=h;
@@ -418,10 +533,10 @@ function home(){
   if(openCyc&&view==='cyc'){
     const ls=C.get(openCyc)||[];
     const all=multiSet(ls,`All ${openCyc} questions`);all.title=`All ${openCyc} questions`;
-    h+=`<div class="workspace-head"><div><p class="workspace-label">Medicine · cycle</p><h2>${esc(openCyc)}</h2></div><button class="close-button" id="x" aria-label="Back">×</button></div>
-    <div class="workspace-path"><button class="crumb-button" id="cb">Medicine</button><span>›</span><span>${esc(openCyc)}</span></div>`+filterBar();
+    h+=`<div class="workspace-head"><div><p class="workspace-label">${NAME} · ${CYCW}</p><h2>${esc(openCyc)}</h2></div><button class="close-button" id="x" aria-label="Back">×</button></div>
+    <div class="workspace-path"><button class="crumb-button" id="cb">${NAME}</button><span>›</span><span>${esc(openCyc)}</span></div>`+filterBar();
     h+=`<div class="lecs" style="margin-top:14px">${card(all,'data-k="cyc"','mix')}</div>`;
-    h+=`<div class="block"><h3>Lectures</h3><div class="lecs">${ls.map(l=>{const s=lectureSet(l);s.title=l.lec;const X=(DATA.extra||{})[l.lec];let c=card(s,`data-i="${DATA.lectures.indexOf(l)}"`);if(X&&l.cyc==='Cardiology')c=c.replace(' questions',' Gift questions').replace('</small>',` · ${X.notes.length+X.qbank.length} from Notes Team &amp; Question bank</small>`);return c}).join('')||'<p class="intro">No questions for this filter.</p>'}</div></div>`;
+    h+=`<div class="block"><h3>Lectures</h3><div class="lecs">${ls.map(l=>{const s=lectureSet(l);s.title=l.lec;const X=(DATA.extra||{})[l.lec];let c=card(s,`data-i="${DATA.lectures.indexOf(l)}"`);if(X)c=c.replace(' questions',' Gift questions').replace('</small>',` · ${X.notes.length+X.qbank.length+(X.ahmed||[]).length} from Notes Team, Question bank &amp; Ahmed</small>`);return c}).join('')||'<p class="intro">No questions for this filter.</p>'}</div></div>`;
     app.innerHTML=h;
     document.getElementById('x').onclick=document.getElementById('cb').onclick=()=>{openCyc=null;home()};
     app.querySelector('.lec[data-k="cyc"]').onclick=()=>open(multiSet(ls,`All ${openCyc} questions`));
@@ -430,7 +545,11 @@ function home(){
     h+=`<div class="workspace-head"><div><p class="workspace-label">Medicine · Mid + Final</p><h2>${PART===2?'Part 2':'Part 1'}</h2></div></div>
     <div class="parts"><a href="#part1" class="part" aria-current="${PART===1}"><b>Part 1</b><small>Cardio · Pulmo · Nephro · Gastro</small></a><a href="#part2" class="part" aria-current="${PART===2}"><b>Part 2</b><small>Rheuma · ID · Endo · Neuro · Hema</small></a></div>
     <p class="intro ar">نفس أسئلة وتصحيحات وشروحات Gift 445 للمدسن. المكرر منقول لآخر كل كويز، وعلى السؤال الأصلي مكتوب الدفعات اللي تكرر فيها.</p>`+filterBar();
-    h+=`<div class="lecs" style="margin-top:14px"><button class="lec mist" id="mist" ${allIds.length?'':'disabled'}><strong>My mistakes</strong><small>${allIds.length?`${allIds.length} questions to redo · <span class="ar">أسئلتك الغلط محفوظة، أعيديها لين تصححينها</span>`:'<span class="ar">ما عندك أخطاء محفوظة للحين</span>'}</small></button>${card(all,'data-k="all"','mix')}</div>`;
+    const mkIds=[...new Set([...Object.keys(marks),...Object.keys(notes)])].filter(id=>DATA.q[id]&&inPart(id));
+    const nLec=new Set(allIds.map(lecIdOf)).size;
+    h+=`<div class="top-two" style="margin-top:14px"><button class="lec mist" id="mist"><strong>My mistakes</strong><small>${allIds.length?`${allIds.length} to redo · ${nLec} lecture${nLec===1?'':'s'} · <span class="ar">مقسّمة على المحاضرات</span>`:'<span class="ar">ما عندك أخطاء محفوظة للحين</span>'}</small></button><button class="lec mark" id="mark"><strong>Marked &amp; notes</strong><small>${mkIds.length?`${mkIds.length} question${mkIds.length===1?'':'s'} · <span class="ar">اللي علّمتي عليها أو كتبتي نوتة</span>`:'<span class="ar">علّمي على أي سؤال أو اكتبي نوتة، ويطلع هنا</span>'}</small></button></div>
+    <div class="search">${ICON_SEARCH}<input id="sq" type="search" dir="auto" placeholder="Search any word in the questions… / ابحثي عن كلمة" value="${esc(sq)}" autocomplete="off"></div><div class="sres" id="sres"></div>
+    <div class="lecs" style="margin-top:14px">${card(all,'data-k="all"','mix')}</div>`;
     h+=`<div class="tabs" role="tablist"><button data-t="trk" aria-selected="${view==='trk'}">Tracker</button><button data-t="cyc" aria-selected="${view==='cyc'}">By cycle</button><button data-t="bat" aria-selected="${view==='bat'}">By batch</button></div>`;
     if(view==='trk'){
       h+=tracker();
@@ -447,7 +566,11 @@ function home(){
     }
     app.innerHTML=h;
     app.querySelector('.lec[data-k="all"]').onclick=()=>open(multiSet(PL(),'All '+PNAME()+' questions'));
-    const mb=document.getElementById('mist');if(mb)mb.onclick=()=>openMistakes(allIds,'My mistakes');
+    document.getElementById('mist').onclick=()=>{listMode='mist';home();window.scrollTo(0,0)};
+    document.getElementById('mark').onclick=()=>{listMode='mark';home();window.scrollTo(0,0)};
+    const si=document.getElementById('sq');let st=null;
+    si.oninput=()=>{sq=si.value;clearTimeout(st);st=setTimeout(doSearch,180)};
+    if(sq)doSearch();
     app.querySelectorAll('.lec[data-c]').forEach(b=>b.onclick=()=>{openCyc=b.dataset.c;home();window.scrollTo(0,0)});
     app.querySelectorAll('.lec[data-b]').forEach(b=>b.onclick=()=>open(batchSet(B[+b.dataset.b])));
     app.querySelectorAll('.tlink').forEach(r=>r.onclick=()=>{view='cyc';openCyc=DATA.lectures[+r.dataset.i].cyc;openLec=+r.dataset.i;home();window.scrollTo(0,0)});
@@ -466,14 +589,14 @@ function filterBar(){
 }
 function orderBar(){return `<div class="filter"><span class="ar">ترتيب الأسئلة</span><div class="seg" role="group"><button data-o="0" aria-pressed="${!shuf}" class="ar">بالترتيب</button><button data-o="1" aria-pressed="${shuf}" class="ar">عشوائي</button></div></div>`}
 function shuffled(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function open(set,mix=false){
+function open(set,mix=false,start=null){
   if(!set.main.length&&!set.reps.length)return;
   const main=mix?shuffled(set.main):[...set.main];
   const reps=(mix?shuffled(set.reps):set.reps).map(r=>({id:r.id,note:r.note||(main.indexOf(r.of)>=0?`مكرر — نفس فكرة سؤال ${main.indexOf(r.of)+1}، تقدرين تتخطينه`:'مكرر — تقدرين تتخطينه')}));
   set={...set,main,reps};
   cur={l:set,items:[...set.main.map(id=>({id})),{gate:true,end:!set.reps.length},...set.reps.map(r=>({id:r.id,note:r.note}))]};
   if(set.reps.length)cur.items.push({gate:true,end:true});
-  const f=set.main.findIndex(id=>!store[id]);cur.i=f<0?set.main.length:f;
+  if(start!=null)cur.i=start;else{const f=set.main.findIndex(id=>!store[id]);cur.i=f<0?set.main.length:f;}
   render();
 }
 
@@ -495,13 +618,13 @@ function render(){
   else if(it.note)prog=`<span class="rp">Repeated ${cur.i-M} of ${R}</span> · ${ans} answered`;
   else prog=`<strong>${cur.i+1} of ${M}</strong> · ${ans} answered${R?` · <span class="rp">+${R} repeated</span>`:''}`;
   const last=cur.i===cur.items.length-1;
-  let h=`<div class="workspace-head"><div><p class="workspace-label">${cur.mode==='mist'?'Review mistakes':'Medicine review'}</p><h2>${esc(l.label)}</h2></div><button class="close-button" id="x" aria-label="Close">×</button></div>
-  <div class="workspace-path"><button class="crumb-button" id="cb">Medicine</button><span>›</span>${openCyc?`<span>${esc(openCyc)}</span><span>›</span>`:''}<span>${esc(l.label)}</span></div>
+  let h=`<div class="workspace-head"><div><p class="workspace-label">${cur.mode==='mist'?'Review mistakes':NAME+' review'}</p><h2>${esc(l.label)}</h2></div><button class="close-button" id="x" aria-label="Close">×</button></div>
+  <div class="workspace-path"><button class="crumb-button" id="cb">${NAME}</button><span>›</span>${listMode?`<span>${listMode==='mist'?'My mistakes':'Marked &amp; notes'}</span><span>›</span>`:openCyc?`<span>${esc(openCyc)}</span><span>›</span>`:''}<span>${esc(l.label)}</span></div>
   <div class="quiz-toolbar"><div class="quiz-progress">${prog}</div><div class="quiz-actions"><button class="text-button" id="pv" ${cur.i===0?'disabled':''}>Previous</button><button class="primary-button" id="nx" ${last?'disabled':''}>Next</button></div></div>`;
   h+=it.gate?gate(it):question(it);
   app.innerHTML=h;
   const $=id=>document.getElementById(id);
-  $('x').onclick=home;$('cb').onclick=()=>{openCyc=null;openLec=null;home()};
+  $('x').onclick=home;$('cb').onclick=()=>{openCyc=null;openLec=null;listMode=null;home()};
   $('pv').onclick=()=>{cur.i--;render()};$('nx').onclick=()=>{cur.i++;render()};
   if(it.gate)bindGate();else bindQ(it);
   app.scrollIntoView({block:'start'});
@@ -543,8 +666,12 @@ function question(it){
   const reveal=!!sel||!opts.length,grade=q.grade||[];
   const num=cur.mode==='mist'?`Mistake ${cur.i+1} of ${M}${wrong[it.id]>1?` · wrong ${wrong[it.id]} times`:''}`:it.note?`Repeated ${cur.i-M} of ${l.reps.length}`:`Question ${cur.i+1} of ${M}`;
   const meta=q.src?[q.a,q.lec]:[q.a,q.b?`Gift ${q.b}`:null,q.cyc,q.lec];const metaS=meta.filter(Boolean).join(' · ');
-  const sb=q.src==='nt'?['nt','NOTES TEAM 445',q.ref]:q.src==='qb'?['qb','QUESTION BANK',q.ref]:['gf','GIFT',[q.a,q.b?'Batch '+q.b:null].filter(Boolean).join(' · ')];
+  const sb=q.src==='nt'?['nt','NOTES TEAM 445',q.ref]:q.src==='qb'?['qb','QUESTION BANK',q.ref]:q.src==='ah'?['ah',"AHMED'S FILE",q.ref]:['gf','GIFT',[q.a,q.b?'Batch '+q.b:null].filter(Boolean).join(' · ')];
   let h=`<div class="question-card"><div class="src-tag ${sb[0]}"><b>${sb[1]}</b>${sb[2]?`<span>${esc(sb[2])}</span>`:''}</div><div class="question-meta"><span>${num}</span><span>${esc([q.cyc,q.lec].filter(Boolean).join(' · '))}</span></div>`;
+  const nt=notes[it.id]||'';
+  h+=`<div class="qtools"><button class="qt-mark" aria-pressed="${!!marks[it.id]}">${ICON_STAR}<span>${marks[it.id]?'Marked':'Mark'}</span></button><button class="qt-note" aria-pressed="${!!nt}">${ICON_NOTE}<span>${nt?'Edit note':'Add note'}</span></button></div>`;
+  if(nt)h+=`<div class="qnote"><b>MY NOTE</b><p dir="auto">${esc(nt)}</p></div>`;
+  h+=`<div class="qnote-ed" hidden><textarea dir="auto" placeholder="اكتبي نوتتك على هالسؤال…">${esc(nt)}</textarea><div><button class="primary-button qn-save">Save</button><button class="text-button qn-cancel">Cancel</button>${nt?'<button class="text-button qn-del">Delete note</button>':''}</div></div>`;
   if(it.note)h+=`<span class="dup-note ar">${esc(it.note)}</span>`;
   else{const rb=q.rep||q.batches||[];if(rb.length>1)h+=`<span class="repeat-note">Repeated question · Batches: ${esc(rb.join(', '))}</span>`;}
   h+=q.pre&&q.pre.includes('question-stem')?q.pre:`<p class="question-stem">${esc(q.stem)}</p>${q.pre||''}`;
@@ -559,17 +686,27 @@ function question(it){
   if(!opts.length&&!sel)h+=`<p class="source-note">No answer choices were recorded for this question.</p>`;
   if(reveal){
     const cls=!grade.length||q.rvw?'review':grade.includes(sel)?'':'wrong';
-    h+=`<div class="answer-panel ${cls}">${q.panel}</div>`;
+    const wt=whyTable(q);let pn=q.panel;if(wt){const k=pn.indexOf('<div class="medicine-source"');pn=k>=0?pn.slice(0,k)+wt+pn.slice(k):pn+wt}
+    h+=`<div class="answer-panel ${cls}">${pn}</div>`;
   }
   return h+'</div>';
 }
 
+function whyTable(q){if(!q.why)return '';const r=q.why.rows.map(x=>`<tr class="${x.ok?'ok':'no'}"><td class="wl">${x.id} ${x.ok?'✓':'✗'}</td><td class="${x.p?'':'out'}">${esc(x.t)}<span class="ws">${x.p?(typeof x.p==='number'?'Team file · page '+x.p:'Team file · '+x.p):'Outside our sources'}</span></td></tr>`).join('');
+  return `<div class="why" lang="en" dir="ltr"><h4>WHY EACH OPTION · ${esc(q.why.src)}</h4><table>${r}</table><p class="wn">Grey = not in our sources (general knowledge).</p></div>`}
 function bindQ(it){
   const q=DATA.q[it.id];
   app.querySelectorAll('.option-button').forEach(b=>b.onclick=()=>{const a=b.dataset.o;
     if(cur.mode==='mist')cur.tmp[it.id]=a;else store[it.id]=a;
     if(isGraded(q)){if(q.grade.includes(a))delete wrong[it.id];else wrong[it.id]=(wrong[it.id]||0)+1}
     save();const y=window.scrollY;render();window.scrollTo(0,y)});
+  const keep=fn=>()=>{const y=window.scrollY;fn();render();window.scrollTo(0,y)};
+  app.querySelector('.qt-mark').onclick=keep(()=>{if(marks[it.id])delete marks[it.id];else marks[it.id]=Date.now();saveMN()});
+  const ed=app.querySelector('.qnote-ed'),ta=ed.querySelector('textarea');
+  app.querySelector('.qt-note').onclick=()=>{ed.hidden=!ed.hidden;if(!ed.hidden)ta.focus()};
+  ed.querySelector('.qn-cancel').onclick=()=>{ed.hidden=true;ta.value=notes[it.id]||''};
+  ed.querySelector('.qn-save').onclick=keep(()=>{const v=ta.value.trim();if(v)notes[it.id]=v;else delete notes[it.id];delete q._t;saveMN()});
+  const dl=ed.querySelector('.qn-del');if(dl)dl.onclick=keep(()=>{delete notes[it.id];delete q._t;saveMN()});
   app.querySelectorAll('.page-shot img').forEach(i=>i.onclick=()=>i.classList.toggle('zoom'));
   app.querySelectorAll('.page-shot summary').forEach(x=>{if(!x.querySelector('.zh'))x.insertAdjacentHTML('beforeend','<span class="zh ar">· اضغطي على الصفحة للتكبير</span>')});
   const exp=app.querySelector('.answer-panel .medicine-explanation');
@@ -585,6 +722,7 @@ function bindQ(it){
 }
 document.addEventListener('keydown',e=>{
   if(!cur)return;
+  if(e.target&&/^(TEXTAREA|INPUT)$/.test(e.target.tagName))return;
   const b=document.getElementById(e.key==='ArrowRight'?'nx':e.key==='ArrowLeft'?'pv':'');
   if(b&&!b.disabled)b.click();
 });
