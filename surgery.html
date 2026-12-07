@@ -306,7 +306,7 @@ tr:first-child td{font-weight:700}
 .out-ban{margin:0 0 10px;padding:7px 10px;border-radius:8px;background:color-mix(in srgb,#7a4fc0 10%,var(--panel));font-size:13px}
 .lec-note{margin:12px 0 4px;padding:11px 13px;border:1px solid var(--line);border-inline-start:4px solid #b26b00;border-radius:8px;background:var(--panel);font-size:14px;line-height:1.6}.lec-note b{font-size:12px;letter-spacing:.04em;color:#b26b00}.lec-note p{margin:4px 0 0}
 .medicine-explanation{white-space:normal}
-tr.tst td{color:var(--muted)}tr.tst.struck .tlx{text-decoration:line-through}.stb{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:1px 7px;margin-inline-start:4px;text-decoration:none!important;display:inline-block}
+tr.tst td{color:var(--muted)}tr.tst.out .tlx{text-decoration:line-through}.stb{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:1px 7px;margin-inline-start:4px;text-decoration:none!important;display:inline-block}
 </style>
 
 <style>.xnav{display:flex;justify-content:center;gap:18px;padding:10px 16px;border-bottom:1px solid var(--line);font:600 13px Inter,"Source Sans 3",system-ui,sans-serif}.xnav a{color:var(--muted);text-decoration:none}.xnav a:hover{color:var(--accent)}.xnav .xnav-on{color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:2px}</style><nav class="xnav"><a href="index.html">Home</a><a href="medicine.html">Medicine</a><span class="xnav-on">Surgery</span><a href="community.html">Community</a></nav><div id="lb" hidden><button type="button">Close</button><div class="lbw"><img id="lbimg" alt="Enlarged slide"><div id="lbmarks"></div></div></div><div class="wrap"><div class="workspace" id="app"><p class="loading">Loading questions…</p></div>
@@ -435,8 +435,8 @@ function tracker(){
     h+=`<tr class="tcyc"><td colspan="${ex?5:3}">${esc(c)}</td></tr>`;
     ls.forEach((l,i)=>{const X=((DATA.extra||{})[l.lec])||{notes:[],qbank:[]};
       const k=DATA.lectures.indexOf(l);
-      if(l.st){h+=`<tr class="tst ${l.st}"><td class="tno">${i+1}</td><td class="tl"><span class="tlx">${esc(l.lec)}</span> <span class="stb">${l.st==='soon'?'Soon':'Not included'}</span></td><td colspan="${ex?3:1}" class="na">—</td></tr>`;return}
-      h+=`<tr><td class="tno">${i+1}</td><td class="tl"><button class="tlink" data-i="${k}">${esc(l.lec)}</button></td>${cell(stat([...l.main,...l.reps.map(r=>r[0])]),k+'|g')}${ex?cell(stat(X.notes),k+'|n')+cell(stat(X.qbank),k+'|q'):''}</tr>`});
+      if(l.st){h+=`<tr class="tst ${l.st}"><td class="tno">${l.order||i+1}</td><td class="tl"><span class="tlx">${esc(l.lec)}</span> <span class="stb">${l.st==='soon'?'Soon':'Not in the midterm'}</span></td><td colspan="${ex?3:1}" class="na">—</td></tr>`;return}
+      h+=`<tr><td class="tno">${l.order||i+1}</td><td class="tl"><button class="tlink" data-i="${k}">${esc(l.lec)}</button></td>${cell(stat([...l.main,...l.reps.map(r=>r[0])]),k+'|g')}${ex?cell(stat(X.notes),k+'|n')+cell(stat(X.qbank),k+'|q'):''}</tr>`});
   }
   h+='</tbody></table></div>';
   return `<div class="block tracker"><h3>Tracker <span class="ar sub2">· ✓ = خلصتيه · نص = بديتي فيه · تقدرين تضغطين المربع تعلّمينه بنفسك، وتضغطين اسم المحاضرة تفتحينها</span></h3>${h}</div>`;
@@ -566,7 +566,7 @@ function home(){
     document.getElementById('x').onclick=document.getElementById('cb').onclick=()=>{openCyc=null;home()};
     app.querySelector('.lec[data-k="cyc"]').onclick=()=>open(multiSet(ls,`All ${openCyc} questions`));
   }else{
-    const all=multiSet(PL(),'All previous-year questions');all.title='All previous-year questions';
+    const MIDL=()=>PL().filter(l=>/^Lectures/.test(l.cyc));const all=multiSet(MIDL(),'All midterm questions');all.title='All midterm questions (lectures 1–21)';
     h+=`<div class="workspace-head"><div><p class="workspace-label">Surgery · SURG 351</p><h2>Question Bank</h2></div></div>
     <p class="intro ar">أسئلة السنوات اللي فاتت وملف النوتس وأسئلة AI، مرتبة على المحاضرات، بنفس الشروحات والسلايدات. المكرر منقول لآخر كل كويز.</p>`+filterBar();
     const mkIds=[...new Set([...Object.keys(marks),...Object.keys(notes)])].filter(id=>DATA.q[id]&&inPart(id));
@@ -589,7 +589,7 @@ function home(){
       h+='</div></div>';
     }
     app.innerHTML=h;
-    app.querySelector('.lec[data-k="all"]').onclick=()=>open(multiSet(PL(),'All previous-year questions'));
+    app.querySelector('.lec[data-k="all"]').onclick=()=>open(multiSet(MIDL(),'All midterm questions'));
     document.getElementById('mist').onclick=()=>{listMode='mist';home();window.scrollTo(0,0)};
     document.getElementById('mark').onclick=()=>{listMode='mark';home();window.scrollTo(0,0)};
     const si=document.getElementById('sq');let st=null;
