@@ -3,8 +3,8 @@
 (function(){
 const CFG={apiKey:"AIzaSyCyO3MNryLtkCnguR9giTevPYzJagFjm8w",authDomain:"practicee-f98cc.firebaseapp.com",projectId:"practicee-f98cc"};
 const HERE=window.SYNC_LS||null;           // the subject open on this page (null on the home page)
-const ALL=['med-gift-v1','surg-v1','com-gift-v1'];   // one login syncs every subject
-const SUF=['','-wrong','-mark','-notes','-ticks'];
+const ALL=['med-gift-v1','surg-v1','com-gift-v1','rad-gift-v1'];   // one login syncs every subject
+const SUF=['','-wrong','-mark','-notes','-ticks','-hl'];
 const KS=ls=>SUF.map(x=>ls+x);
 const KEYS=ALL.flatMap(KS);
 const lsOf=k=>ALL.find(l=>KS(l).includes(k));

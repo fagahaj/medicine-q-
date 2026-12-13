@@ -3,7 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}.hlbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:-4px 0 12px;font-size:12px;color:var(--muted)}
+.hlbar button{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid var(--line-strong);border-radius:8px;background:var(--panel);color:var(--muted);font:inherit;font-size:12px;font-weight:600}
+.hlbar button[aria-pressed="true"]{color:var(--text);border-color:var(--text)}
+.hlbar i{display:inline-block;width:13px;height:13px;border-radius:3px}
+.hlbar .sb{background:#9fd0ff}.hlbar .sy{background:#ffe766}
+.question-stem.pen{touch-action:none;-webkit-user-select:none;user-select:none;cursor:text}
+.hw.hb{background:#bfe0ff;border-radius:3px;box-shadow:0 0 0 1px #bfe0ff}
+.hw.hy{background:#fff08a;border-radius:3px;box-shadow:0 0 0 1px #fff08a}
+@media (prefers-color-scheme:dark){.hw.hb{background:#1f5f99;box-shadow:0 0 0 1px #1f5f99}.hw.hy{background:#7a6a00;box-shadow:0 0 0 1px #7a6a00}}
+</style>
 </head>
 <body>
 <title>Medicine Gift Practice</title>
@@ -292,7 +301,7 @@ tr:first-child td{font-weight:700}
 .lst-cyc{margin:18px 2px 8px;font-size:12px;font-weight:700;letter-spacing:.05em;color:var(--muted);text-transform:uppercase}
 </style>
 
-<style>.xnav{display:flex;justify-content:center;gap:18px;padding:10px 16px;border-bottom:1px solid var(--line);font:600 13px Inter,"Source Sans 3",system-ui,sans-serif}.xnav a{color:var(--muted);text-decoration:none}.xnav a:hover{color:var(--accent)}.xnav .xnav-on{color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:2px}</style><nav class="xnav"><a href="index.html">Home</a><span class="xnav-on">Medicine</span><a href="surgery.html">Surgery</a><a href="community.html">Community</a></nav><div class="wrap"><div class="workspace" id="app"><p class="loading">Loading questions…</p></div>
+<style>.xnav{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 14px;padding:10px 16px;border-bottom:1px solid var(--line);font:600 13px Inter,"Source Sans 3",system-ui,sans-serif}.xnav a{color:var(--muted);text-decoration:none}.xnav a:hover{color:var(--accent)}.xnav .xnav-on{color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:2px}</style><nav class="xnav"><a href="index.html">Home</a><span class="xnav-on">Medicine</span><a href="surgery.html">Surgery</a><a href="community.html">Community</a><a href="radiology.html">Radiology</a></nav><div class="wrap"><div class="workspace" id="app"><p class="loading">Loading questions…</p></div>
 <p class="credit">Questions, answers and explanations: <a href="https://szcxn.github.io/445gift/" target="_blank" rel="noopener">Medical Question Bank (Gift 445)</a></p></div>
 
 <script>window.SYNC_LS='med-gift-v1'</script><script src="sync.js"></script>
@@ -318,6 +327,32 @@ let marks={},notes={};
 try{marks=JSON.parse(localStorage.getItem(LS+'-mark')||'{}')||{}}catch(e){marks={}}
 try{notes=JSON.parse(localStorage.getItem(LS+'-notes')||'{}')||{}}catch(e){notes={}}
 const saveMN=()=>{try{localStorage.setItem(LS+'-mark',JSON.stringify(marks));localStorage.setItem(LS+'-notes',JSON.stringify(notes))}catch(e){}};
+let hls={};try{hls=JSON.parse(localStorage.getItem(LS+'-hl')||'{}')||{}}catch(e){hls={}}
+let pen=null;
+const saveHL=()=>{try{localStorage.setItem(LS+'-hl',JSON.stringify(hls))}catch(e){}};
+function hlBind(it){
+  const st=app.querySelector('.question-stem'),bar=app.querySelector('.hlbar');if(!st||!bar)return;
+  const tw=document.createTreeWalker(st,NodeFilter.SHOW_TEXT),ns=[];while(tw.nextNode())ns.push(tw.currentNode);
+  let n=0;ns.forEach(t=>{if(!t.nodeValue.trim())return;const f=document.createDocumentFragment();
+    t.nodeValue.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}
+      const s=document.createElement('span');s.className='hw';s.dataset.i=n++;s.textContent=p;f.appendChild(s)});t.replaceWith(f)});
+  const H=Object.assign({},hls[it.id]||{});
+  const paint=()=>st.querySelectorAll('.hw').forEach(s=>{const c=H[s.dataset.i];s.className='hw'+(c?' h'+c:'')});
+  const ui=()=>{st.classList.toggle('pen',!!pen);bar.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===pen));
+    bar.querySelector('.hl-clr').hidden=!Object.keys(H).length};
+  const commit=()=>{if(Object.keys(H).length)hls[it.id]=Object.assign({},H);else delete hls[it.id];saveHL();ui()};
+  paint();ui();
+  bar.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{pen=pen===b.dataset.p?null:b.dataset.p;ui()});
+  bar.querySelector('.hl-clr').onclick=()=>{Object.keys(H).forEach(k=>delete H[k]);paint();commit()};
+  let mode=null;
+  const hit=(x,y)=>{const e=document.elementFromPoint(x,y);return e&&e.classList&&e.classList.contains('hw')&&st.contains(e)?e:null};
+  const apply=s=>{const i=s.dataset.i;if(mode==='erase')delete H[i];else H[i]=pen;const c=H[i];s.className='hw'+(c?' h'+c:'')};
+  st.onpointerdown=e=>{if(!pen)return;const s=hit(e.clientX,e.clientY);if(!s)return;e.preventDefault();
+    mode=H[s.dataset.i]===pen?'erase':'paint';apply(s);try{st.setPointerCapture(e.pointerId)}catch(_){}};
+  st.onpointermove=e=>{if(!mode)return;const s=hit(e.clientX,e.clientY);if(s)apply(s)};
+  st.onpointerup=st.onpointercancel=()=>{if(mode){mode=null;commit()}};
+}
+
 let listMode=null,sq='';
 const ICON_STAR='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>';
 const ICON_NOTE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>';
@@ -671,6 +706,7 @@ function question(it){
   let h=`<div class="question-card"><div class="src-tag ${sb[0]}"><b>${sb[1]}</b>${sb[2]?`<span>${esc(sb[2])}</span>`:''}</div><div class="question-meta"><span>${num}</span><span>${esc([q.cyc,q.lec].filter(Boolean).join(' · '))}</span></div>`;
   const nt=notes[it.id]||'';
   h+=`<div class="qtools"><button class="qt-mark" aria-pressed="${!!marks[it.id]}">${ICON_STAR}<span>${marks[it.id]?'Marked':'Mark'}</span></button><button class="qt-note" aria-pressed="${!!nt}">${ICON_NOTE}<span>${nt?'Edit note':'Add note'}</span></button></div>`;
+  h+=`<div class="hlbar"><button data-p="b"><i class="sb"></i>Positive</button><button data-p="y"><i class="sy"></i>Negative</button><button class="hl-clr" hidden>Clear</button></div>`;
   if(nt)h+=`<div class="qnote"><b>MY NOTE</b><p dir="auto">${esc(nt)}</p></div>`;
   h+=`<div class="qnote-ed" hidden><textarea dir="auto" placeholder="اكتبي نوتتك على هالسؤال…">${esc(nt)}</textarea><div><button class="primary-button qn-save">Save</button><button class="text-button qn-cancel">Cancel</button>${nt?'<button class="text-button qn-del">Delete note</button>':''}</div></div>`;
   if(it.note)h+=`<span class="dup-note ar">${esc(it.note)}</span>`;
@@ -702,6 +738,7 @@ function bindQ(it){
     if(isGraded(q)){if(q.grade.includes(a))delete wrong[it.id];else wrong[it.id]=(wrong[it.id]||0)+1}
     save();const y=window.scrollY;render();window.scrollTo(0,y)});
   const keep=fn=>()=>{const y=window.scrollY;fn();render();window.scrollTo(0,y)};
+  hlBind(it);
   app.querySelector('.qt-mark').onclick=keep(()=>{if(marks[it.id])delete marks[it.id];else marks[it.id]=Date.now();saveMN()});
   const ed=app.querySelector('.qnote-ed'),ta=ed.querySelector('textarea');
   app.querySelector('.qt-note').onclick=()=>{ed.hidden=!ed.hidden;if(!ed.hidden)ta.focus()};
